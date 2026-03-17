@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NDESC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ─── CINEMATIC ZOOM & UNBLUR BG ─── */
+        .nebula-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%),
+                        url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwallpaperaccess.com%2Ffull%2F1596.jpg&f=1&nofb=1&ipt=94f23eafda23c14314d6af144531fcf8c5b4b9e09324efa4b7809adf44f5eb6a') no-repeat center center;
+            background-size: cover;
+            /* Synced with Home page: Zooming out + Unblurring */
+            animation: cinematicStage 4s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes cinematicStage {
+            0% { transform: scale(1.25); filter: blur(30px) brightness(1.5); opacity: 0; }
+            100% { transform: scale(1.1); filter: blur(0px) brightness(1); opacity: 1; }
+        }
+
+        /* Digital Scanline Overlay */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* ─── MAIN LAYOUT ─── */
+        .about-container {
+            width: 85%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            z-index: 10;
+        }
+
+        /* Left Side: Story Entrance */
+        .story-section {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateX(-30px);
+            /* Delays slightly until BG starts clearing up */
+            animation: boxReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 1s;
+        }
+
+        @keyframes boxReveal {
+            to { opacity: 1; filter: blur(0); transform: translateX(0); }
+        }
+
+        .club-tag {
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            border-left: 2px solid #00d4ff;
+            padding-left: 25px;
+        }
+
+        /* Right Side: Mission Grid Entrance */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            opacity: 0;
+            filter: blur(15px);
+            transform: translateX(30px);
+            animation: boxReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.4s;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 4px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stat-card:hover {
+            background: rgba(0, 212, 255, 0.08);
+            border-color: rgba(0, 212, 255, 0.5);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #00d4ff;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        /* Floating Light Artifacts */
+        .light-artifact {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            animation: drift 10s infinite alternate linear;
+        }
+
+        @keyframes drift {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(10%, 10%); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="nebula-bg"></div>
+    <div class="overlay"></div>
+    <div class="light-artifact" style="top: 10%; left: 10%;"></div>
+    <div class="light-artifact" style="bottom: 5%; right: 5%;"></div>
+
+    <main class="about-container">
+        <section class="story-section">
+            <span class="club-tag">Established 1992</span>
+            <h1>Pioneering the Frontiers of Space.</h1>
+            <p class="description">
+                Founded on 28 October 1992, NDESC is the first national astronomical club at the higher secondary level in Bangladesh. 
+                We bridge the gap between terrestrial preservation and celestial exploration, fostering a community where 
+                curiosity meets scientific rigor. From the depths of the NDC Physics Lab to the heights of national summits, 
+                our mission is to inspire the next generation of polymaths.
+            </p>
+            <div style="display: flex; gap: 20px; opacity: 0.6;">
+                <div style="height: 1px; width: 50px; background: #00d4ff; align-self: center;"></div>
+                <p style="font-size: 0.8rem; letter-spacing: 2px; color: #00d4ff;">SCIENTIA ET VIRTUS</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-val">30+</span>
+                <span class="stat-label">Years of Legacy</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val">3,500+</span>
+                <span class="stat-label">Total Alumni</span>
+            </div>
+            <div class="stat-card" style="grid-column: span 2;">
+                <span class="stat-val">9th NESS</span>
+                <span class="stat-label">Upcoming National Event</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val">12</span>
+                <span class="stat-label">Research Wings</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val">∞</span>
+                <span class="stat-label">Endless Curiosity</span>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

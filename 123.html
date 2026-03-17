@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Moderator | Profile</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-main: #ffffff;
+            --shadow-deep: rgba(0, 0, 0, 0.8);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #010307;
+            color: var(--text-main);
+            min-height: 180vh;
+            overflow-x: hidden;
+        }
+
+        /* ─── Background ─── */
+        .astro-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, transparent, #010307),
+                        url('https://wallpapercave.com/wp/wp9081772.jpg') no-repeat center center/cover;
+            opacity: 0.5;
+        }
+
+        /* ─── Header ─── */
+        .club-header {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* ─── Hero Section ─── */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 8%;
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+        }
+
+        /* ─── Moderator Animation ─── */
+        .moderator-group {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            filter: blur(10px);
+            animation: moderatorEntry 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes moderatorEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .moderator-img {
+            width: 480px; 
+            filter: drop-shadow(0 0 30px var(--shadow-deep));
+            transition: transform 0.4s ease;
+        }
+
+        .moderator-group:hover .moderator-img {
+            transform: translateY(-5px);
+        }
+
+        /* ─── The Glass Dialogue Box ─── */
+        .dialogue-box {
+            width: 550px;
+            padding: 45px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+            
+            opacity: 0;
+            clip-path: inset(0 50% 0 50%);
+            animation: glassReveal 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            animation-delay: 0.8s; /* Starts slightly after moderator begins his move */
+        }
+
+        @keyframes glassReveal {
+            0% { opacity: 0; clip-path: inset(0 50% 0 50%); }
+            30% { opacity: 1; clip-path: inset(0 49.5% 0 49.5%); }
+            100% { opacity: 1; clip-path: inset(0 0 0 0); }
+        }
+
+        .dialogue-box h2 {
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 15px;
+        }
+
+        /* ─── Quotes Section ─── */
+        .quotes-section {
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+        }
+
+        .quote-card {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.01);
+            border-left: 2px solid transparent;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .quote-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+            border-left: 2px solid white;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(5px);
+        }
+
+        .quote-text {
+            font-size: 1.7rem;
+            font-style: italic;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="astro-bg"></div>
+
+    <header class="club-header">
+        <img src="NDESC logo.png" alt="NDESC Logo" style="height: 50px;">
+        <div style="margin-left: 20px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem;">
+            Notre Dame Eco And Space Club
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="profile-container">
+            <div class="moderator-group">
+                <div style="text-transform: uppercase; letter-spacing: 8px; font-weight: 200; margin-bottom: 10px; font-size: 0.8rem; opacity: 0.7;">Club Moderator</div>
+                <img src="moderator-cutout.png" alt="Moderator" class="moderator-img">
+                <div style="font-size: 2.5rem; font-weight: 800; margin-top: 15px; letter-spacing: 1px;">Md. Nazmul Hasan</div>
+            </div>
+            
+            <div class="dialogue-box">
+                <h2>Message</h2>
+                <p>
+                    Greetings to all members. Our journey through the wonders of ecology and the vastness of space continues. 
+                    Together, we explore the unknown and protect our home, bridging the gap between Earth and the stars.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quotes-section">
+        <div class="quote-card">
+            <span class="quote-text">"The cosmos is within us. We are made of star-stuff. We are a way for the cosmos to know itself."</span>
+            <span style="letter-spacing: 4px; text-transform: uppercase; font-size: 0.8rem; opacity: 0.5;">— Carl Sagan</span>
+        </div>
+
+        <div class="quote-card">
+            <span class="quote-text">"To explore the unknown is the ultimate quest of the human spirit."</span>
+            <span style="letter-spacing: 4px; text-transform: uppercase; font-size: 0.8rem; opacity: 0.5;">— Discovery</span>
+        </div>
+    </section>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.quote-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

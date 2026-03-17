@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9th NESS | Event Details</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ─── GLOBAL BACKGROUND ─── */
+        .global-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://scontent.fdac142-1.fna.fbcdn.net/v/t39.30808-6/653705247_1348212774001082_193643683373414735_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7e0d18&_nc_ohc=779cI7UNeSAQ7kNvwE5J7ap&_nc_oc=AdmhPvzeudxyrG1degeq-n3qq34nshm1T8cscbhCHY7hypqjFcsvAa-3yFR39P9MjzM&_nc_zt=23&_nc_ht=scontent.fdac142-1.fna&_nc_gid=1HtL0SsWDcWwmqbw_FUfFg&_nc_ss=8&oh=00_Afx7qKdKV6IS4wf_3a7nu-mJcOq5LAwebU4vYJ89lYscDg&oe=69BE334F') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            animation: heroEntrance 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes heroEntrance {
+            0% { transform: scale(1.1); filter: blur(15px); opacity: 0; }
+            100% { transform: scale(1); filter: blur(0px); opacity: 1; }
+        }
+
+        .blur-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(0px);
+            z-index: -1;
+            transition: all 1s ease;
+        }
+
+        .scrolled .blur-overlay {
+            backdrop-filter: blur(20px);
+            background: rgba(0,0,0,0.7);
+        }
+
+        /* ─── HERO SECTION ─── */
+        .hero-view {
+            height: 100vh;
+            display: flex;
+            align-items: flex-end; 
+            justify-content: center;
+            padding-bottom: 60px;
+        }
+
+        .scroll-indicator {
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #00d4ff;
+            opacity: 0;
+            /* Simple fade in on load */
+            animation: pureFadeIn 1.5s forwards 1.2s;
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+            position: relative;
+        }
+
+        /* ─── SCROLL EXIT (UP ONLY) ─── */
+        .scrolled .scroll-indicator {
+            transform: translateY(-150px); /* Strictly vertical movement */
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes pureFadeIn {
+            to { opacity: 1; }
+        }
+
+        /* ─── EVENT LIST ─── */
+        .event-container { padding: 100px 8%; position: relative; z-index: 10; }
+
+        .event-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 300px; 
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .event-row.reveal { opacity: 1; }
+
+        .event-image {
+            width: 55%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-120px);
+            filter: blur(20px);
+            opacity: 0;
+        }
+
+        .event-text-box {
+            width: 40%;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+            transform: translateX(120px);
+            opacity: 0;
+        }
+
+        .event-row.reveal .event-image,
+        .event-row.reveal .event-text-box {
+            transform: translateX(0);
+            filter: blur(0px);
+            opacity: 1;
+        }
+
+        /* Alternating Side Logic */
+        .event-row:nth-child(even) { flex-direction: row-reverse; }
+        .event-row:nth-child(even) .event-image { transform: translateX(120px); }
+        .event-row:nth-child(even) .event-text-box { transform: translateX(-120px); }
+        .event-row:nth-child(even).reveal .event-image,
+        .event-row:nth-child(even).reveal .event-text-box { transform: translateX(0); }
+
+        .event-image img { width: 100%; display: block; }
+        .event-text-box h2 { font-size: 2.4rem; margin-bottom: 20px; color: #00d4ff; letter-spacing: 5px; }
+        .event-text-box p { font-size: 1.1rem; line-height: 1.8; color: rgba(255,255,255,0.7); }
+
+    </style>
+</head>
+<body id="main-body">
+
+    <div class="global-bg"></div>
+    <div class="blur-overlay"></div>
+
+    <section class="hero-view">
+        <div class="scroll-indicator">Scroll Down for Info</div>
+    </section>
+
+    <section class="event-container" id="event-list"></section>
+
+    <script>
+        const eventList = document.getElementById('event-list');
+        const body = document.getElementById('main-body');
+        
+        const eventData = [
+            "Observe the celestial wonders of the night sky.",
+            "Test your cosmic knowledge in our signature quiz.",
+            "Solve the world's green challenges with innovation.",
+            "Master the physics of high-speed propulsion.",
+            "Capture the breathtaking beauty of the nebula.",
+            "Explore life beyond our planetary atmosphere.",
+            "The ultimate test of logic and space trivia.",
+            "A grand celebration of exploration and future."
+        ];
+
+        for (let i = 1; i <= 8; i++) {
+            eventList.innerHTML += `
+                <div class="event-row">
+                    <div class="event-image">
+                        <img src="e${i}.jpg" alt="Event ${i}">
+                    </div>
+                    <div class="event-text-box">
+                        <h2>Event 0${i}</h2>
+                        <p>${eventData[i-1]}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.addEventListener('scroll', () => {
+            // Trigger exit when user scrolls even slightly (20px)
+            if (window.scrollY > 20) { 
+                body.classList.add('scrolled'); 
+            } else { 
+                body.classList.remove('scrolled'); 
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { 
+                    entry.target.classList.add('reveal'); 
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.event-row').forEach(row => observer.observe(row));
+    </script>
+</body>
+</html>

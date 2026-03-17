@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Committee | NDESC</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        
+        body {
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .space-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.15), #000),
+                        url("https://tinyurl.com/ykkfeyfh") no-repeat center center/cover;
+            z-index: -1;
+            opacity: 0;
+            /* INCREASED: Background now fades in slowly over 2 seconds */
+            animation: bgFade 2s ease-out forwards;
+        }
+
+        /* ─── PAGE TITLE ─── */
+        .page-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.2rem;
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0;
+            z-index: 2000;
+            /* SMOOTHER: Title intro timing adjusted for a more 'drifting' feel */
+            animation: titleIntro 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.5s;
+        }
+
+        @keyframes titleIntro {
+            0% { opacity: 0; top: 55%; filter: blur(10px); }
+            30% { opacity: 1; filter: blur(0); }
+            100% { opacity: 0.8; top: 70px; transform: translate(-50%, 0); letter-spacing: 12px; }
+        }
+
+        .viewport {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 2000px;
+        }
+
+        .track {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ec-card {
+            position: absolute;
+            width: 550px;
+            opacity: 0; 
+            pointer-events: none;
+            /* SMOOTH TRANSITION: Switched to ease-in-out for more natural movement */
+            transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        /* ─── ENTRANCE ANIMATION ─── */
+        .ec-card.is-zooming {
+            /* DELAYED: Images wait for background/title to settle before appearing */
+            animation: smoothEmergence 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 2.2s;
+        }
+
+        @keyframes smoothEmergence {
+            0% { opacity: 0; transform: translate3d(0, 40px, -100px) scale(0.95); filter: brightness(0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 100px) scale(1); filter: brightness(1); }
+        }
+
+        .ec-card.active { 
+            opacity: 1 !important; 
+            transform: translate3d(0, 0, 100px) scale(1); 
+            z-index: 100;
+            pointer-events: auto;
+        }
+        
+        .ui-ready .ec-card.prev-preview {
+            opacity: 0.2;
+            transform: translate3d(-620px, 0, -200px) scale(0.9);
+            pointer-events: auto;
+        }
+        .ui-ready .ec-card.next-preview {
+            opacity: 0.2;
+            transform: translate3d(620px, 0, -200px) scale(0.9);
+            pointer-events: auto;
+        }
+
+        .ec-photo {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            /* BRIGHTNESS: Slightly boosted to ensure they aren't too dark on space bg */
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.6)) brightness(1.05);
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            width: 60px; height: 60px; border-radius: 50%;
+            font-size: 1.8rem; cursor: pointer;
+            z-index: 2500;
+            opacity: 0;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .ui-ready .nav-btn { opacity: 1; }
+        .nav-btn:hover { background: rgba(255,255,255,0.15); scale: 1.1; }
+        .l-btn { left: 5%; }
+        .r-btn { right: 5%; }
+
+        @keyframes bgFade { 
+            0% { opacity: 0; filter: scale(1.1); }
+            100% { opacity: 1; filter: scale(1); }
+        }
+        .hidden { visibility: hidden; opacity: 0 !important; }
+
+    </style>
+</head>
+<body>
+
+    <div class="space-bg"></div>
+
+    <h1 class="page-title">Executive Committee</h1>
+
+    <div class="viewport">
+        <button class="nav-btn l-btn hidden" id="lBtn" onclick="move(-1)">&#8249;</button>
+        
+        <div class="track" id="card-track">
+            <div class="ec-card is-zooming" id="member-0"><img src="ec1.png" class="ec-photo" alt="Member 1"></div>
+            <div class="ec-card" id="member-1"><img src="ec2.png" class="ec-photo" alt="Member 2"></div>
+            <div class="ec-card" id="member-2"><img src="ec3.png" class="ec-photo" alt="Member 3"></div>
+            <div class="ec-card" id="member-3"><img src="ec4.png" class="ec-photo" alt="Member 4"></div>
+            <div class="ec-card" id="member-4"><img src="ec5.png" class="ec-photo" alt="Member 5"></div>
+            <div class="ec-card" id="member-5"><img src="ec6.png" class="ec-photo" alt="Member 6"></div>
+            <div class="ec-card" id="member-6"><img src="ec7.png" class="ec-photo" alt="Member 7"></div>
+            <div class="ec-card" id="member-7"><img src="ec8.png" class="ec-photo" alt="Member 8"></div>
+            <div class="ec-card" id="member-8"><img src="ec9.png" class="ec-photo" alt="Member 9"></div>
+            <div class="ec-card" id="member-9"><img src="ec10.png" class="ec-photo" alt="Member 10"></div>
+            <div class="ec-card" id="member-10"><img src="ec11.png" class="ec-photo" alt="Member 11"></div>
+            <div class="ec-card" id="member-11"><img src="ec12.png" class="ec-photo" alt="Member 12"></div>
+            <div class="ec-card" id="member-12"><img src="ec13.png" class="ec-photo" alt="Member 13"></div>
+            <div class="ec-card" id="member-13"><img src="ec14.png" class="ec-photo" alt="Member 14"></div>
+            <div class="ec-card" id="member-14"><img src="ec15.png" class="ec-photo" alt="Member 15"></div>
+            <div class="ec-card" id="member-15"><img src="ec16.png" class="ec-photo" alt="Member 16"></div>
+            <div class="ec-card" id="member-16"><img src="ec17.png" class="ec-photo" alt="Member 17"></div>
+            <div class="ec-card" id="member-17"><img src="ec18.png" class="ec-photo" alt="Member 18"></div>
+            <div class="ec-card" id="member-18"><img src="ec19.png" class="ec-photo" alt="Member 19"></div>
+            <div class="ec-card" id="member-19"><img src="ec20.png" class="ec-photo" alt="Member 20"></div>
+            <div class="ec-card" id="member-20"><img src="ec21.png" class="ec-photo" alt="Member 21"></div>
+            <div class="ec-card" id="member-21"><img src="ec22.png" class="ec-photo" alt="Member 22"></div>
+            <div class="ec-card" id="member-22"><img src="ec23.png" class="ec-photo" alt="Member 23"></div>
+            <div class="ec-card" id="member-23"><img src="ec24.png" class="ec-photo" alt="Member 24"></div>
+            <div class="ec-card" id="member-24"><img src="ec25.png" class="ec-photo" alt="Member 25"></div>
+            <div class="ec-card" id="member-25"><img src="ec26.png" class="ec-photo" alt="Member 26"></div>
+            <div class="ec-card" id="member-26"><img src="ec27.png" class="ec-photo" alt="Member 27"></div>
+            <div class="ec-card" id="member-27"><img src="ec28.png" class="ec-photo" alt="Member 28"></div>
+            <div class="ec-card" id="member-28"><img src="ec29.png" class="ec-photo" alt="Member 29"></div>
+            <div class="ec-card" id="member-29"><img src="ec30.png" class="ec-photo" alt="Member 30"></div>
+            <div class="ec-card" id="member-30"><img src="ec31.png" class="ec-photo" alt="Member 31"></div>
+            <div class="ec-card" id="member-31"><img src="ec32.png" class="ec-photo" alt="Member 32"></div>
+            <div class="ec-card" id="member-32"><img src="ec33.png" class="ec-photo" alt="Member 33"></div>
+            <div class="ec-card" id="member-33"><img src="ec34.png" class="ec-photo" alt="Member 34"></div>
+            <div class="ec-card" id="member-34"><img src="ec35.png" class="ec-photo" alt="Member 35"></div>
+            <div class="ec-card" id="member-35"><img src="ec36.png" class="ec-photo" alt="Member 36"></div>
+            <div class="ec-card" id="member-36"><img src="ec37.png" class="ec-photo" alt="Member 37"></div>
+        </div>
+
+        <button class="nav-btn r-btn" id="rBtn" onclick="move(1)">&#8250;</button>
+    </div>
+
+    <script>
+        const total = 37;
+        let currentIdx = 0;
+
+        window.addEventListener('load', () => {
+            // Wait for background and title sequence to progress
+            setTimeout(() => {
+                const firstCard = document.getElementById('member-0');
+                firstCard.classList.remove('is-zooming');
+                firstCard.classList.add('active');
+                
+                setTimeout(() => {
+                    document.body.classList.add('ui-ready');
+                    refresh();
+                }, 400);
+            }, 3200); // Trigger after background and title are nearly done
+        });
+
+        function move(dir) {
+            if (currentIdx + dir >= 0 && currentIdx + dir < total) {
+                currentIdx += dir;
+                refresh();
+            }
+        }
+
+        function refresh() {
+            const cards = document.querySelectorAll('.ec-card');
+            cards.forEach((card, i) => {
+                card.classList.remove('active', 'prev-preview', 'next-preview');
+                if (i === currentIdx) {
+                    card.classList.add('active');
+                } else if (i === currentIdx - 1) {
+                    card.classList.add('prev-preview');
+                } else if (i === currentIdx + 1) {
+                    card.classList.add('next-preview');
+                }
+            });
+            
+            const lBtn = document.getElementById('lBtn');
+            const rBtn = document.getElementById('rBtn');
+            
+            lBtn.classList.toggle('hidden', currentIdx === 0);
+            rBtn.classList.toggle('hidden', currentIdx === total - 1);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowLeft") move(-1);
+            if (e.key === "ArrowRight") move(1);
+        });
+    </script>
+</body>
+</html>
